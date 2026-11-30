@@ -357,4 +357,177 @@ for (let i = 0; i < diagMatrix.length; i++) {
 // Section 15: Multiple Choice Questions
 
 // Q1. d) 20
-// Q2. c) arr.
+// Q2. c) arr.unshift(5)
+// Q3. c) -1
+// Q4. c) Arrays can store mixed data types
+// Q5. b) [1, 2, 4]
+// Q6. d) 60
+// Q7. b) string
+
+
+// Section 16-A: Mini Assignment 1 - Shopping Cart Calculator
+
+const cart = [
+    ["Laptop", 45000, 1],
+    ["Mouse", 800, 2],
+    ["Keyboard", 1500, 1],
+    ["Headphones", 2500, 1]
+];
+
+let grandTotal = 0;
+for (let i = 0; i < cart.length; i++) {
+    const product = cart[i][0];
+    const price = cart[i][1];
+    const quantity = cart[i][2];
+    const itemTotal = price * quantity;
+    grandTotal += itemTotal;
+
+    console.log("Product: " + product);
+    console.log("Price: " + price);
+    console.log("Quantity: " + quantity);
+    console.log("Item Total: " + itemTotal);
+    console.log();
+}
+
+console.log("Grand Total: " + grandTotal);
+if (grandTotal > 50000) {
+    const discount = grandTotal * 0.10;
+    const finalPayable = grandTotal - discount;
+    console.log("Discount (10%): " + discount);
+    console.log("Final Payable Amount: " + finalPayable);
+}
+
+
+// Section 16-B: Mini Assignment 2 - Classroom Attendance Tracker
+
+const attendance = [
+    ["Jenil", ["P", "P", "A", "P", "P"]],
+    ["Mahir", ["P", "A", "P", "P", "A"]],
+    ["Yashvi", ["P", "P", "P", "P", "P"]],
+    ["Arjun", ["A", "A", "P", "P", "A"]]
+];
+
+let highestAttendance = -1;
+let topStudent = "";
+
+for (let i = 0; i < attendance.length; i++) {
+    const name = attendance[i][0];
+    const records = attendance[i][1];
+    let present = 0;
+    let absent = 0;
+
+    for (let j = 0; j < records.length; j++) {
+        if (records[j] === "P") {
+            present++;
+        } else {
+            absent++;
+        }
+    }
+
+    const percentage = (present / records.length) * 100;
+    const status = percentage >= 75 ? "Good" : "Low Attendance";
+
+    if (percentage > highestAttendance) {
+        highestAttendance = percentage;
+        topStudent = name;
+    }
+
+    console.log("Name: " + name);
+    console.log("Present: " + present);
+    console.log("Absent: " + absent);
+    console.log("Attendance: " + percentage + "%");
+    console.log("Status: " + status);
+    console.log();
+}
+
+console.log("Highest Attendance: " + topStudent + " (" + highestAttendance + "%)");
+
+
+// Section 16-C: Mini Assignment 3 - Movie Rating Analyzer
+
+const movies = [
+    ["Inception", [9, 8, 9, 10, 8]],
+    ["Avatar", [7, 8, 7, 6, 8]],
+    ["Interstellar", [10, 9, 9, 10, 9]],
+    ["Joker", [8, 7, 8, 9, 8]]
+];
+
+let highestAvg = -1;
+let topMovie = "";
+
+for (let i = 0; i < movies.length; i++) {
+    const title = movies[i][0];
+    const ratings = movies[i][1];
+    let sum = 0;
+    let ratingsText = "";
+
+    for (let j = 0; j < ratings.length; j++) {
+        sum += ratings[j];
+        ratingsText += ratings[j] + (j < ratings.length - 1 ? " " : "");
+    }
+
+    const avg = sum / ratings.length;
+    let verdict = "Average";
+    if (avg >= 9) {
+        verdict = "Excellent";
+    } else if (avg >= 7) {
+        verdict = "Good";
+    }
+
+    if (avg > highestAvg) {
+        highestAvg = avg;
+        topMovie = title;
+    }
+
+    console.log("Movie: " + title);
+    console.log("Ratings: " + ratingsText);
+    console.log("Average Rating: " + avg);
+    console.log("Verdict: " + verdict);
+    console.log();
+}
+
+console.log("Highest Rated Movie: " + topMovie + " (" + highestAvg + ")");
+
+
+// Section 16-D: Mini Assignment 4 - Temperature of the Week
+
+const temperatures = [
+    ["Monday", 32],
+    ["Tuesday", 35],
+    ["Wednesday", 30],
+    ["Thursday", 28],
+    ["Friday", 33],
+    ["Saturday", 36],
+    ["Sunday", 31]
+];
+
+let highestTemp = temperatures[0][1];
+let highestDay = temperatures[0][0];
+let lowestTemp = temperatures[0][1];
+let lowestDay = temperatures[0][0];
+let totalTemp = 0;
+
+for (let i = 0; i < temperatures.length; i++) {
+    const day = temperatures[i][0];
+    const temp = temperatures[i][1];
+    totalTemp += temp;
+
+    console.log(day + ": " + temp + " C");
+
+    if (temp > highestTemp) {
+        highestTemp = temp;
+        highestDay = day;
+    }
+    if (temp < lowestTemp) {
+        lowestTemp = temp;
+        lowestDay = day;
+    }
+    if (temp >= 35) {
+        console.log("Heat Alert on " + day);
+    }
+}
+
+const avgTemp = totalTemp / temperatures.length;
+console.log("Highest Temperature: " + highestTemp + " C (" + highestDay + ")");
+console.log("Lowest Temperature: " + lowestTemp + " C (" + lowestDay + ")");
+console.log("Average Temperature: " + avgTemp);
