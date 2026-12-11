@@ -1,0 +1,31 @@
+<!-- Assignment 8 — Light / Dark Mode Toggle
+Create a button that switches the whole page between light and dark mode. Also change the button text itself. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 8</title>
+</head>
+<body style="background-color: white; color: black;">
+  <h1>Light / Dark Mode</h1>
+  <button id="toggleBtn">Switch to Dark Mode</button>
+
+  <script>
+    const toggleBtn = document.getElementById("toggleBtn");
+    let isDark = false;
+
+    toggleBtn.addEventListener("click", () => {
+      isDark = !isDark;
+      if (isDark) {
+        document.body.style.backgroundColor = "#121212";
+        document.body.style.color = "#ffffff";
+        toggleBtn.innerHTML = "Switch to Light Mode";
+      } else {
+        document.body.style.backgroundColor = "#ffffff";
+        document.body.style.color = "#000000";
+        toggleBtn.innerHTML = "Switch to Dark Mode";
+      }
+    });
+  </script>
+</body>
+</html>

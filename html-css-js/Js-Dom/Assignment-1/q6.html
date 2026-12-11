@@ -1,0 +1,24 @@
+<!-- Assignment 6 — Keyboard Color Changer
+Create a colored box. When the user presses the Space key, change the box background to a random color (use keydown). -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 6</title>
+</head>
+<body>
+  <div id="colorBox" style="width: 200px; height: 200px; background-color: steelblue;"></div>
+
+  <script>
+    const box = document.getElementById("colorBox");
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+        box.style.backgroundColor = randomColor;
+      }
+    });
+  </script>
+</body>
+</html>

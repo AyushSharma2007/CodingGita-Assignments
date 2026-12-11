@@ -1,0 +1,32 @@
+<!-- Assignment 3 — Toggle Text and Color
+Create a box with some text and a button. Each time the button is clicked, change both the text (innerHTML) and the background color of the box. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 3</title>
+</head>
+<body>
+  <div id="box" style="width: 200px; height: 100px; background-color: lightblue; padding: 20px;">
+    First State
+  </div>
+  <button id="btn">Toggle</button>
+
+  <script>
+    const box = document.getElementById("box");
+    const btn = document.getElementById("btn");
+    let toggled = false;
+
+    btn.addEventListener("click", () => {
+      toggled = !toggled;
+      if (toggled) {
+        box.innerHTML = "Second State";
+        box.style.backgroundColor = "lightcoral";
+      } else {
+        box.innerHTML = "First State";
+        box.style.backgroundColor = "lightblue";
+      }
+    });
+  </script>
+</body>
+</html>

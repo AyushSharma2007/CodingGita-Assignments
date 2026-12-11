@@ -1,0 +1,28 @@
+<!-- Assignment 5 — Form Submission Message
+Create a form with a name input and submit button. On submit, stop page reload, show a thank-you message using innerHTML, and clear the input. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 5</title>
+</head>
+<body>
+  <form id="nameForm">
+    <input type="text" id="nameInput" placeholder="Enter your name" required>
+    <button type="submit">Submit</button>
+  </form>
+  <p id="message"></p>
+
+  <script>
+    const form = document.getElementById("nameForm");
+    const nameInput = document.getElementById("nameInput");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      message.innerHTML = `Thank you, ${nameInput.value}!`;
+      nameInput.value = "";
+    });
+  </script>
+</body>
+</html>

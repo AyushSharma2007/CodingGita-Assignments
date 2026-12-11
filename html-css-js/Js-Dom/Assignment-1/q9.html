@@ -1,0 +1,34 @@
+<!-- Assignment 9 — Random Quote Generator
+Make an array of quotes. On button click, show a random quote and its author on the page. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 9</title>
+</head>
+<body>
+  <p id="quote"></p>
+  <p id="author"></p>
+  <button id="quoteBtn">New Quote</button>
+
+  <script>
+    const quotes = [
+      { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" },
+      { text: "Code is like humor. When you have to explain it, it’s bad.", author: "Cory House" },
+      { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+      { text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
+      { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" }
+    ];
+
+    const quoteEl = document.getElementById("quote");
+    const authorEl = document.getElementById("author");
+    const quoteBtn = document.getElementById("quoteBtn");
+
+    quoteBtn.addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      quoteEl.innerHTML = `"${quotes[randomIndex].text}"`;
+      authorEl.innerHTML = `— ${quotes[randomIndex].author}`;
+    });
+  </script>
+</body>
+</html>

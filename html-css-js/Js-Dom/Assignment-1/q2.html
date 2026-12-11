@@ -1,0 +1,24 @@
+<!-- Assignment 2 — Change Style on Click
+Create a heading and a button. On button click, change the color, font size, and background color of the heading using .style. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 2</title>
+</head>
+<body>
+  <h1 id="heading">Hello World</h1>
+  <button id="btn">Change Style</button>
+
+  <script>
+    const heading = document.getElementById("heading");
+    const btn = document.getElementById("btn");
+
+    btn.addEventListener("click", () => {
+      heading.style.color = "white";
+      heading.style.fontSize = "48px";
+      heading.style.backgroundColor = "teal";
+    });
+  </script>
+</body>
+</html>

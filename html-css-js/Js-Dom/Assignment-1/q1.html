@@ -1,0 +1,22 @@
+<!-- Assignment 1 — Change Text on Click
+Create a paragraph and a button. When the button is clicked, change the text of the paragraph using innerHTML. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 1</title>
+</head>
+<body>
+  <p id="text">Original paragraph text.</p>
+  <button id="btn">Change Text</button>
+
+  <script>
+    const para = document.getElementById("text");
+    const btn = document.getElementById("btn");
+
+    btn.addEventListener("click", () => {
+      para.innerHTML = "The paragraph text has been changed!";
+    });
+  </script>
+</body>
+</html>
