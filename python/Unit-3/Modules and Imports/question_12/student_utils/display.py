@@ -1,0 +1,10 @@
+def display_report(name, total, percentage, grade, result):
+    print("========== STUDENT REPORT ==========")
+    print()
+    print(f"Name: {name}")
+    print(f"Total Marks: {total}")
+    print(f"Percentage: {percentage}%")
+    print(f"Grade: {grade}")
+    print(f"Result: {result}")
+    print()
+    print("====================================")
