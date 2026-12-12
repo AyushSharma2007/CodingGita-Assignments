@@ -1,28 +1,31 @@
 <!-- Assignment 5 — Form Submission Message
-Create a form with a name input and submit button. On submit, stop page reload, show a thank-you message using innerHTML, and clear the input. -->
+<!-- Create a form with a name input and submit button. On submit, stop page reload, show a thank-you message using innerHTML, and clear the input. -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Assignment 5</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
 </head>
 <body>
-  <form id="nameForm">
-    <input type="text" id="nameInput" placeholder="Enter your name" required>
-    <button type="submit">Submit</button>
-  </form>
-  <p id="message"></p>
+    <form action="">
+        <input type="text" id="inp">
+        <button id="submit" type="submit">click me</button>
+    </form>
+    <div id="div"></div>
 
-  <script>
-    const form = document.getElementById("nameForm");
-    const nameInput = document.getElementById("nameInput");
-    const message = document.getElementById("message");
+    <script>
+        let inp = document.getElementById("inp")
+        let btn = document.getElementById("submit")
+        let div = document.getElementById("div")
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      message.innerHTML = `Thank you, ${nameInput.value}!`;
-      nameInput.value = "";
-    });
-  </script>
+        btn.addEventListener("click", function (e){
+            e.preventDefault()
+            inp.value = ""
+            div.innerHTML = "Thank you"
+
+        })
+    </script>
 </body>
 </html>
