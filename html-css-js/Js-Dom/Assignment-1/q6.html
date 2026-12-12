@@ -1,24 +1,31 @@
 <!-- Assignment 6 — Keyboard Color Changer
-Create a colored box. When the user presses the Space key, change the box background to a random color (use keydown). -->
-<!DOCTYPE html>
+<!-- // Create a colored box. When the user presses the Space key, change the box background to a random color (use keydown). -->
+
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Assignment 6</title>
-</head>
-<body>
-  <div id="colorBox" style="width: 200px; height: 200px; background-color: steelblue;"></div>
-
-  <script>
-    const box = document.getElementById("colorBox");
-
-    document.addEventListener("keydown", (e) => {
-      if (e.code === "Space") {
-        e.preventDefault();
-        const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
-        box.style.backgroundColor = randomColor;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #div {
+        width: 5000px;
+        height: 5000px;
+        background-color: blue;
       }
-    });
-  </script>
-</body>
+    </style>
+  </head>
+  <body>
+    <div id="div"></div>
+
+    <script>
+      let div = document.getElementById("div");
+      document.addEventListener("keydown", function (e) {
+        if (e.code == "Space") {
+
+          div.style.backgroundColor = `rgb(${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)})`;
+        }
+      });
+    </script>
+  </body>
 </html>
