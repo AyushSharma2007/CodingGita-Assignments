@@ -1,45 +1,65 @@
 <!-- Assignment 7 — Counter App
-Build a Counter App with Increase, Decrease, and Reset buttons. Show the number and change its color (green when positive, red when negative). -->
-<!DOCTYPE html>
+<!-- Build a Counter App with Increase, Decrease, and Reset buttons. Show the number and change its color (green when positive, red when negative). -->
+
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Assignment 7</title>
-</head>
-<body>
-  <h1 id="counter">0</h1>
-  <button id="decrease">Decrease</button>
-  <button id="reset">Reset</button>
-  <button id="increase">Increase</button>
-
-  <script>
-    const counterDisplay = document.getElementById("counter");
-    let count = 0;
-
-    function updateCounter() {
-      counterDisplay.innerHTML = count;
-      if (count > 0) {
-        counterDisplay.style.color = "green";
-      } else if (count < 0) {
-        counterDisplay.style.color = "red";
-      } else {
-        counterDisplay.style.color = "black";
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      div {
+        width: 50px;
+        height: 50px;
+        border: 2px solid black;
       }
-    }
+    </style>
+  </head>
+  <body>
+    <div id="counter"><span id="ctr">0</span></div>
+    <br /><br />
+    <button class="btn" id="inc">+</button>
+    <button class="btn" id="dec">-</button>
+    <button class="btn" id="reset">reset</button>
 
-    document.getElementById("increase").addEventListener("click", () => {
-      count++;
-      updateCounter();
-    });
+    <script>
 
-    document.getElementById("decrease").addEventListener("click", () => {
-      count--;
-      updateCounter();
-    });
+      const ctr = document.getElementById("ctr");
+      const inc = document.getElementById("inc");
+      const dec = document.getElementById("dec");
+      const reset = document.getElementById("reset");
 
-    document.getElementById("reset").addEventListener("click", () => {
-      count = 0;
-      updateCounter();
+      let x = 0;
+
+      function updateDisplay() {
+        ctr.textContent = x;
+        if (x > 0) {
+          ctr.style.color = "green";
+        } else if (x === 0) {
+          ctr.style.color = "black";
+        } else {
+          ctr.style.color = "red";
+        }
+      }
+
+      inc.addEventListener("click", () => {
+        x++;
+        updateDisplay();
+      });
+
+      dec.addEventListener("click", () => {
+        x--;
+        updateDisplay();
+      });
+
+      reset.addEventListener("click", () => {
+        x = 0;
+        updateDisplay();
+      });
+    </script>
+  </body>
+</html>
+
     });
   </script>
 </body>
